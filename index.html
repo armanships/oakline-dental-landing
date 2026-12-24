@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oakline Dental Studio — Gentle, Modern Dentistry</title>
+<meta name="description" content="Oakline Dental Studio: check-ups, whitening, implants and emergency care. Book your visit online in under a minute.">
+<style>
+  :root {
+    --ink: #10243a;
+    --muted: #55677a;
+    --brand: #0f766e;
+    --brand-dark: #0b5952;
+    --accent: #f4b740;
+    --bg: #ffffff;
+    --soft: #eef6f5;
+    --line: #dbe5e4;
+    --radius: 14px;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  a { color: inherit; }
+  img, svg { display: block; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 12px; top: 12px; background: #fff; padding: 8px 12px; z-index: 100; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.95);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+  .logo-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--brand); display: grid; place-items: center; }
+  .nav ul { display: flex; gap: 28px; list-style: none; align-items: center; }
+  .nav ul a { text-decoration: none; color: var(--muted); font-weight: 500; }
+  .nav ul a:hover { color: var(--brand); }
+  .menu-btn { display: none; background: none; border: 0; padding: 8px; cursor: pointer; color: var(--ink); }
+
+  .btn {
+    display: inline-block; padding: 13px 24px; border-radius: 999px;
+    background: var(--brand); color: #fff !important; text-decoration: none;
+    font-weight: 600; border: 0; cursor: pointer; font-size: 1rem;
+    transition: background .2s, transform .2s;
+  }
+  .btn:hover { background: var(--brand-dark); transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--ink) !important; border: 2px solid var(--line); }
+  .btn-ghost:hover { background: var(--soft); }
+
+  /* Hero */
+  .hero { background: linear-gradient(180deg, var(--soft), #fff); padding: 72px 0 80px; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+  .tag { display: inline-block; background: #fff; border: 1px solid var(--line); padding: 6px 14px; border-radius: 999px; font-size: .9rem; color: var(--brand); font-weight: 600; margin-bottom: 18px; }
+  h1 { font-size: clamp(2.1rem, 4.5vw, 3.4rem); line-height: 1.12; letter-spacing: -.02em; margin-bottom: 18px; }
+  h1 span { color: var(--brand); }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 520px; margin-bottom: 30px; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .trust { display: flex; gap: 28px; margin-top: 36px; flex-wrap: wrap; }
+  .trust strong { display: block; font-size: 1.5rem; }
+  .trust span { color: var(--muted); font-size: .92rem; }
+  .hero-card {
+    background: #fff; border-radius: 24px; padding: 28px;
+    box-shadow: 0 20px 50px rgba(16,36,58,.12); border: 1px solid var(--line);
+  }
+  .hero-card h2 { font-size: 1.3rem; margin-bottom: 16px; }
+  .hours { list-style: none; }
+  .hours li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--line); color: var(--muted); }
+  .hours li b { color: var(--ink); font-weight: 600; }
+  .emergency { margin-top: 18px; background: #fff8e6; border-radius: 12px; padding: 14px 16px; font-size: .95rem; }
+  .emergency a { font-weight: 700; color: var(--ink); }
+
+  /* Sections */
+  section { padding: 80px 0; }
+  .section-head { text-align: center; max-width: 620px; margin: 0 auto 48px; }
+  .section-head h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); letter-spacing: -.01em; margin-bottom: 10px; }
+  .section-head p { color: var(--muted); }
+
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; background: #fff; transition: box-shadow .2s, transform .2s; }
+  .card:hover { box-shadow: 0 12px 30px rgba(16,36,58,.08); transform: translateY(-2px); }
+  /* icon sits beside the heading, not stacked above it */
+  .card { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; align-content: start; }
+  .card > p { grid-column: 1 / -1; }
+  .card > p:first-of-type { margin-top: 12px; }
+  .icon { color: var(--brand); }
+  .card h3 { font-size: 1.25rem; letter-spacing: -.01em; }
+  .card p { color: var(--muted); font-size: .97rem; }
+  .price { margin-top: 12px; font-weight: 600; color: var(--brand); font-size: .95rem; }
+
+  .why { background: var(--soft); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .why h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 14px; }
+  .why > .wrap p.lead { margin-bottom: 0; }
+  .checks { list-style: none; display: grid; gap: 16px; }
+  .checks li { display: flex; gap: 14px; background: #fff; padding: 18px; border-radius: var(--radius); }
+  .checks svg { flex-shrink: 0; color: var(--brand); margin-top: 2px; }
+  .checks b { display: block; }
+  .checks span { color: var(--muted); font-size: .95rem; }
+
+  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .review { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .stars { color: #b77b00; letter-spacing: 2px; margin-bottom: 10px; }
+  .review p { margin-bottom: 14px; }
+  .review cite { font-style: normal; color: var(--muted); font-size: .92rem; }
+  .note { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 18px; }
+
+  /* Booking */
+  .book { background: var(--ink); color: #fff; }
+  .book-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: start; }
+  .book h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 12px; }
+  .book-grid > div > p { color: #b8c6d4; }
+  .contact-list { list-style: none; margin-top: 26px; display: grid; gap: 12px; }
+  .contact-list a { color: #fff; }
+  form { background: #fff; color: var(--ink); border-radius: 20px; padding: 28px; display: grid; gap: 16px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  label { font-weight: 600; font-size: .92rem; display: block; margin-bottom: 6px; }
+  input, select, textarea {
+    width: 100%; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px;
+    font: inherit; color: var(--ink); background: #fff;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--brand); outline: none; box-shadow: 0 0 0 3px rgba(15,118,110,.15); }
+  textarea { resize: vertical; min-height: 90px; }
+  .form-msg { display: none; background: var(--soft); color: var(--brand-dark); padding: 12px 14px; border-radius: 10px; font-weight: 600; }
+
+  footer { padding: 32px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* Mobile */
+  @media (max-width: 860px) {
+    .menu-btn { display: block; }
+    .nav ul {
+      display: none; position: absolute; top: 68px; left: 0; right: 0;
+      flex-direction: column; gap: 0; background: #fff; border-bottom: 1px solid var(--line); padding: 8px 20px 16px;
+    }
+    .nav ul.open { display: flex; }
+    .nav ul li { width: 100%; }
+    .nav ul a { display: block; padding: 12px 0; }
+    .nav ul .btn { text-align: center; margin-top: 6px; }
+    .hero { padding: 48px 0 56px; }
+    .hero-grid, .why-grid, .book-grid { grid-template-columns: 1fr; gap: 32px; }
+    .services, .reviews { grid-template-columns: 1fr; }
+    section { padding: 56px 0; }
+    .row { grid-template-columns: 1fr; }
+  }
+  @media (min-width: 861px) and (max-width: 1020px) {
+    .services, .reviews { grid-template-columns: 1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Oakline Dental Studio home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 3c-2-1.3-5.5-1.5-7 1-1.5 2.4-.6 5.6.4 8 .8 2 1.2 4.4 1.6 6.6.3 1.6 2.3 1.8 2.8.2l1-3.3c.3-1 2.1-1 2.4 0l1 3.3c.5 1.6 2.5 1.4 2.8-.2.4-2.2.8-4.6 1.6-6.6 1-2.4 1.9-5.6.4-8-1.5-2.5-5-2.3-7-1z"/></svg>
+      </span>
+      Oakline Dental
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why us</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#book" class="btn">Book a visit</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">New patients welcome · Same-week appointments</span>
+        <h1>Gentle dentistry for a <span>smile you'll love</span> showing off.</h1>
+        <p class="lead">From routine check-ups to implants, our team makes every visit calm, clear and pain-free — with upfront prices and no surprises.</p>
+        <div class="hero-cta">
+          <a href="#book" class="btn">Book your visit</a>
+          <a href="#services" class="btn btn-ghost">See services &amp; prices</a>
+        </div>
+        <div class="trust">
+          <div><strong>4.9★</strong><span>Average rating</span></div>
+          <div><strong>12 yrs</strong><span>Caring for families</span></div>
+          <div><strong>3,000+</strong><span>Happy patients</span></div>
+        </div>
+      </div>
+      <aside class="hero-card" aria-labelledby="hours-title">
+        <h2 id="hours-title">Opening hours</h2>
+        <ul class="hours">
+          <li>Monday – Friday <b>8:00 – 19:00</b></li>
+          <li>Saturday <b>9:00 – 15:00</b></li>
+          <li>Sunday <b>Closed</b></li>
+        </ul>
+        <p class="emergency">🦷 Tooth pain? Emergency slots every day.<br>Call <a href="tel:+15550142200">(555) 014-2200</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Everything your smile needs, in one place</h2>
+        <p>Clear treatment plans and fixed prices before we start. No hidden fees.</p>
+      </div>
+      <div class="services">
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <h3>Check-up &amp; cleaning</h3>
+          <p>Full exam, digital X-rays and a professional clean to keep problems away.</p>
+          <p class="price">From $89</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
+          <h3>Teeth whitening</h3>
+          <p>Up to 8 shades brighter in one visit, safe for sensitive teeth.</p>
+          <p class="price">From $249</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20"/></svg></div>
+          <h3>Emergency care</h3>
+          <p>Broken tooth or sudden pain? We keep same-day slots open for you.</p>
+          <p class="price">From $120</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
+          <h3>Invisible aligners</h3>
+          <p>Straighten your teeth discreetly with clear, removable aligners.</p>
+          <p class="price">From $2,900</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12M8 12h8l-1-8H9z"/></svg></div>
+          <h3>Dental implants</h3>
+          <p>Permanent, natural-looking replacements for missing teeth.</p>
+          <p class="price">From $1,850</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+          <h3>Kids' dentistry</h3>
+          <p>Friendly first visits that help children feel safe at the dentist.</p>
+          <p class="price">From $59</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="why">
+    <div class="wrap why-grid">
+      <div>
+        <h2>Why patients choose Oakline</h2>
+        <p class="lead">We know many people feel nervous at the dentist. Everything about our studio is designed to make you feel at ease.</p>
+        <a href="#book" class="btn">Book a free consultation</a>
+      </div>
+      <ul class="checks">
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <div><b>Pain-free techniques</b><span>Modern numbing and gentle tools for a comfortable visit.</span></div>
+        </li>
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <div><b>Upfront pricing</b><span>You approve the cost before any treatment starts.</span></div>
+        </li>
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <div><b>Insurance &amp; payment plans</b><span>Most major plans accepted, plus 0% monthly payments.</span></div>
+        </li>
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <div><b>Evening &amp; Saturday hours</b><span>Appointments that fit around work and school.</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What our patients say</h2>
+      </div>
+      <div class="reviews">
+        <blockquote class="review">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>"I used to dread the dentist. The team explained everything and I honestly didn't feel a thing."</p>
+          <cite>— Sarah M.</cite>
+        </blockquote>
+        <blockquote class="review">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>"Called with a cracked tooth in the morning and was fixed by lunch. Lifesavers."</p>
+          <cite>— Daniel R.</cite>
+        </blockquote>
+        <blockquote class="review">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>"My kids actually look forward to their check-ups now. That says it all."</p>
+          <cite>— Priya K.</cite>
+        </blockquote>
+      </div>
+      <p class="note">Sample reviews for this demo design.</p>
+    </div>
+  </section>
+
+  <section id="book" class="book">
+    <div class="wrap book-grid">
+      <div>
+        <h2>Book your visit</h2>
+        <p>Send us your details and preferred time. We'll confirm your appointment within 2 working hours.</p>
+        <ul class="contact-list">
+          <li>📞 <a href="tel:+15550142200">(555) 014-2200</a></li>
+          <li>✉️ <a href="mailto:hello@example.com">hello@example.com</a></li>
+          <li>📍 24 Maple Avenue, Springfield</li>
+        </ul>
+      </div>
+      <!-- data-netlify: on Netlify, submissions are collected with no backend code -->
+      <form name="booking" method="POST" data-netlify="true" netlify-honeypot="company">
+        <input type="hidden" name="form-name" value="booking">
+        <p hidden><label>Leave empty <input name="company"></label></p>
+        <div class="row">
+          <div>
+            <label for="name">Full name</label>
+            <input id="name" name="name" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required pattern="[0-9+()\-\s]{7,}">
+          </div>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="row">
+          <div>
+            <label for="service">Service</label>
+            <select id="service" name="service" required>
+              <option value="">Choose a service</option>
+              <option>Check-up &amp; cleaning</option>
+              <option>Teeth whitening</option>
+              <option>Emergency care</option>
+              <option>Invisible aligners</option>
+              <option>Dental implants</option>
+              <option>Kids' dentistry</option>
+            </select>
+          </div>
+          <div>
+            <label for="date">Preferred date</label>
+            <input id="date" name="date" type="date" required>
+          </div>
+        </div>
+        <div>
+          <label for="msg">Anything we should know? (optional)</label>
+          <textarea id="msg" name="message"></textarea>
+        </div>
+        <button class="btn" type="submit">Request appointment</button>
+        <p class="form-msg" role="status">Thanks! We'll call you within 2 working hours to confirm.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year"></span> Oakline Dental Studio</span>
+    <span>Demo project: fictional business, built as a portfolio sample.</span>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const btn = document.querySelector('.menu-btn');
+  const menu = document.getElementById('menu');
+  btn.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  menu.addEventListener('click', e => {
+    if (e.target.tagName === 'A') { menu.classList.remove('open'); btn.setAttribute('aria-expanded', false); }
+  });
+
+  // No past dates in the booking form
+  const date = document.getElementById('date');
+  date.min = new Date().toISOString().split('T')[0];
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Off Netlify there is no backend, so show the success message without sending
+  if (!location.hostname.endsWith('netlify.app')) {
+    document.querySelector('form').addEventListener('submit', e => {
+      e.preventDefault();
+      e.target.querySelector('.form-msg').style.display = 'block';
+      e.target.reset();
+    });
+  }
+</script>
+</body>
+</html>
